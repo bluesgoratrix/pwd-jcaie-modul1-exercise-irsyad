@@ -35,3 +35,7 @@ expenses = [
 ]
 
 # Write your solution below
+with open("C:\\Purwadikta\\Program\\W2MW (Exercise)\\pwd-jcaie-modul1-exercise\\data\\expenses.txt", "w") as file:
+    for expense in expenses:
+        file.write(f"{expense['category']},{expense['amount']}\n")
+print("Expenses successfully saved.")
