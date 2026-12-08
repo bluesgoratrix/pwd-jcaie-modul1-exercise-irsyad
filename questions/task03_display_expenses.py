@@ -29,3 +29,9 @@ expenses = [
 ]
 
 # Write your solution below
+display_format = "{:<3} {:<25} {:>10}"
+print(display_format.format("No", "Category", "Amount"))
+i = 1
+for expense in expenses:
+    print(display_format.format(i, expense["category"], expense["amount"]))
+    i += 1
