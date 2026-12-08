@@ -85,3 +85,98 @@ This task combines all concepts from Week 1:
 ✓ Functions
 ✓ File Handling
 """
+#answer
+expenses = []
+
+def add_expense(expenses):
+    categories = [
+        "Food and Beverage",
+        "Transportation",
+        "Payment and Installation",
+        "Entertainment",
+        "Others"
+    ]
+
+    while True:
+        category = input("Category: ").strip()
+
+        # Mengecek apakah kategori valid
+        if category.lower() in [c.lower() for c in categories]:
+            # Menyamakan penulisan dengan pilihan kategori
+            for c in categories:
+                if category.lower() == c.lower():
+                    category = c
+                    break
+            break
+        else:
+            print("Invalid category. Please choose from the available categories.")
+
+    amount = int(input("Amount: "))
+
+    expenses.append({
+        "category": category,
+        "amount": amount
+    })
+
+    print("Expense added successfully!")
+
+def show_expenses(expenses):
+    if not expenses:
+        print("No expenses to show.")
+        return
+    for expense in expenses:
+        print(f"{expense['category']}: {expense['amount']}")
+
+def calculate_total(expenses):
+    total = sum(expense['amount'] for expense in expenses)
+    print(f"Total Expense: {total}")
+
+def search_expense(expenses):
+    search_category = input("Enter category to search: ")
+    found_expenses = [expense for expense in expenses if expense['category'] == search_category]
+    if not found_expenses:
+        print("No expenses found for this category.")
+        return
+    for expense in found_expenses:
+        print(f"{expense['category']}: {expense['amount']}")
+
+
+def save_expenses(expenses):
+    with open("C:\\Purwadikta\\Program\\W2MW (Exercise)\\pwd-jcaie-modul1-exercise\\data\\expenses.txt", "w") as file:
+        for expense in expenses:
+            file.write(f"{expense['category']},{expense['amount']}\n")
+    print("Expenses successfully saved.")
+
+while True:
+    print("\n========== Expense Tracker ==========")
+    print("1. Add Expense")
+    print("2. View Expenses")
+    print("3. Calculate Total Expense")
+    print("4. Search Expense")
+    print("5. Save Expenses")
+    print("6. Exit")
+
+    choice = input("Choose: ")
+
+    if choice == "1":
+        add_expense(expenses)
+
+    elif choice == "2":
+        show_expenses(expenses)
+
+    elif choice == "3":
+        calculate_total(expenses)
+
+    elif choice == "4":
+        search_expense(expenses)
+
+    elif choice == "5":
+        save_expenses(expenses)
+
+    elif choice == "6":
+        print("Thank you for using Expense Tracker!")
+        break
+
+    else:
+        print("Invalid choice. Please try again.")
+
